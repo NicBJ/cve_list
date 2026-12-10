@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Listado de CVEs</title>
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("tema"); } catch (e) {}
+      if (t !== "claro" && t !== "oscuro") {
+        t = matchMedia("(prefers-color-scheme: dark)").matches ? "oscuro" : "claro";
+      }
+      document.documentElement.dataset.tema = t;
+    })();
+  </script>
+  <link rel="stylesheet" href="/estilos.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="barra">
+    <h1>Listado de CVEs</h1>
+    <button type="button" class="btn-tema" data-accion="tema">Modo oscuro</button>
+  </header>
+  <main>
+    <section class="estado-fila">
+      <span data-region="estado" class="estado">Cargando estado…</span>
+      <span data-region="total" class="total"></span>
+    </section>
+
+    <section class="filtros" aria-label="Filtros">
+      <label class="campo campo-buscar">Buscar
+        <input type="search" data-control="buscar" placeholder="Buscar por ID o texto" autocomplete="off">
+      </label>
+      <label class="campo">Año
+        <select data-control="anio"></select>
+      </label>
+      <fieldset class="severidades">
+        <legend>Severidad</legend>
+        <label><input type="checkbox" data-severidad-filtro value="CRITICAL"> CRITICAL</label>
+        <label><input type="checkbox" data-severidad-filtro value="HIGH"> HIGH</label>
+        <label><input type="checkbox" data-severidad-filtro value="MEDIUM"> MEDIUM</label>
+        <label><input type="checkbox" data-severidad-filtro value="LOW"> LOW</label>
+        <label><input type="checkbox" data-severidad-filtro value="NONE"> NONE</label>
+        <label><input type="checkbox" data-severidad-filtro value="SIN"> SIN</label>
+      </fieldset>
+    </section>
+
+    <p class="error" data-region="error" role="alert" hidden></p>
+
+    <div class="tabla-wrap">
+      <table class="tabla">
+        <thead>
+          <tr><th>ID</th><th>Título</th><th>Severidad</th><th>Publicado</th><th>Actualizado</th></tr>
+        </thead>
+        <tbody data-region="filas"></tbody>
+      </table>
+    </div>
+
+    <nav class="paginacion" aria-label="Paginación">
+      <button type="button" data-accion="anterior" disabled>Anterior</button>
+      <span data-region="pagina">Página 1 de 1</span>
+      <button type="button" data-accion="siguiente" disabled>Siguiente</button>
+    </nav>
+  </main>
+</body>
+</html>

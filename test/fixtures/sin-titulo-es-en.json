@@ -1,0 +1,21 @@
+{
+  "dataType": "CVE_RECORD",
+  "dataVersion": "5.1",
+  "cveMetadata": {
+    "cveId": "CVE-2022-0004",
+    "state": "PUBLISHED",
+    "dateReserved": "2022-01-01T00:00:00.000Z",
+    "datePublished": "2022-02-01T00:00:00.000Z",
+    "dateUpdated": "2022-02-01T00:00:00.000Z"
+  },
+  "containers": {
+    "cna": {
+      "affected": [{ "vendor": "Ejemplo", "product": "Servidor" }],
+      "descriptions": [
+        { "lang": "es", "value": "Denegación de servicio en el servidor." },
+        { "lang": "en-US", "value": "Denial of service in the server." }
+      ],
+      "metrics": [{ "cvssV2_0": { "version": "2.0", "baseScore": 5.0 } }]
+    }
+  }
+}
