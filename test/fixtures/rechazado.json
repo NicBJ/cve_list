@@ -1,0 +1,16 @@
+{
+  "dataType": "CVE_RECORD",
+  "dataVersion": "5.1",
+  "cveMetadata": {
+    "cveId": "CVE-2021-0005",
+    "state": "REJECTED",
+    "dateReserved": "2021-01-01T00:00:00.000Z",
+    "dateUpdated": "2021-05-01T00:00:00.000Z",
+    "dateRejected": "2021-05-01T00:00:00.000Z"
+  },
+  "containers": {
+    "cna": {
+      "rejectedReasons": [{ "lang": "en", "value": "DO NOT USE THIS CANDIDATE NUMBER. Duplicate of CVE-2021-0001." }]
+    }
+  }
+}

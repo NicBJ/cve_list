@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "funcionalidades": [
+    {
+      "id": "listado-cves",
+      "nombre": "Listado de todos los CVEs",
+      "descripcion": "Muestra todos los CVEs de cvelistV5 ordenados por fecha de publicación, con id enlazado a cve.org, título, severidad con color y fechas, paginado de a 50.",
+      "area": "listado",
+      "rutas": ["/"],
+      "specs": ["interfaz-listado", "api-cves"],
+      "demo": {
+        "inicio": "/",
+        "ancho": 1280,
+        "pasos": [
+          { "accion": "esperar", "selector": "[data-cve]", "nota": "Carga la primera página del listado" },
+          { "accion": "foto", "nombre": "listado", "nota": "Listado con severidades, fechas y total" },
+          { "accion": "clic", "selector": "[data-accion=\"siguiente\"]", "nota": "Pasa a la página 2" },
+          { "accion": "ver", "texto": "Página 2" }
+        ]
+      }
+    },
+    {
+      "id": "buscar-filtrar-cves",
+      "nombre": "Buscar y filtrar CVEs",
+      "descripcion": "Busca por prefijo de id (CVE-2024-12) o por texto en título, proveedor y producto, y filtra por severidad y año.",
+      "area": "listado",
+      "rutas": ["/"],
+      "specs": ["interfaz-listado", "api-cves"],
+      "demo": {
+        "inicio": "/",
+        "ancho": 1280,
+        "pasos": [
+          { "accion": "esperar", "selector": "[data-cve]" },
+          { "accion": "escribir", "selector": "[data-control=\"buscar\"]", "texto": "openssl", "nota": "Búsqueda de texto" },
+          { "accion": "clic", "selector": "[data-severidad-filtro][value=\"CRITICAL\"]", "nota": "Solo críticos" },
+          { "accion": "esperar", "selector": "[data-severidad=\"CRITICAL\"]" },
+          { "accion": "foto", "nombre": "busqueda-filtrada", "nota": "Resultados de OpenSSL críticos" }
+        ]
+      }
+    },
+    {
+      "id": "sincronizacion-en-vivo",
+      "nombre": "Sincronización en vivo con cvelistV5",
+      "descripcion": "La primera vez carga la línea base completa desde la última release mostrando el avance; luego cada 5 minutos aplica el deltaLog y marca como «nuevo» o «actualizado» lo que llega por SSE, mostrando la hora de la última sincronización.",
+      "area": "sincronizacion",
+      "rutas": ["/"],
+      "specs": ["sincronizacion-cves", "api-cves", "interfaz-listado"],
+      "demo": {
+        "inicio": "/",
+        "ancho": 1280,
+        "pasos": [
+          { "accion": "esperar", "selector": "[data-region=\"estado\"][data-fase]" },
+          { "accion": "foto", "nombre": "estado-sincronizacion", "nota": "Hora de la última sincronización o avance de la carga" }
+        ]
+      }
+    },
+    {
+      "id": "modo-claro-oscuro",
+      "nombre": "Modo claro y oscuro",
+      "descripcion": "Botón que alterna entre modo claro y oscuro, recuerda la elección y, sin elección, respeta la preferencia del sistema.",
+      "area": "listado",
+      "rutas": ["/"],
+      "specs": ["interfaz-listado"],
+      "demo": {
+        "inicio": "/",
+        "ancho": 390,
+        "pasos": [
+          { "accion": "esperar", "selector": "[data-accion=\"tema\"]" },
+          { "accion": "clic", "selector": "[data-accion=\"tema\"]", "nota": "Cambia el tema" },
+          { "accion": "foto", "nombre": "tema-alternado", "nota": "La página con el otro tema en celular" }
+        ]
+      }
+    }
+  ]
+}

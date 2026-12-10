@@ -1,0 +1,80 @@
+:root[data-tema="claro"] {
+  color-scheme: light;
+  --fondo: #f6f7f9; --superficie: #ffffff; --texto: #1c2430; --suave: #5b6676;
+  --borde: #d9dee6; --acento: #1d5fd1; --fila-hover: #f0f4fb;
+  --crit-bg: #b3001b; --crit-fg: #fff;
+  --high-bg: #e8590c; --high-fg: #fff;
+  --med-bg: #ffd43b; --med-fg: #3d3000;
+  --low-bg: #2f9e44; --low-fg: #fff;
+  --none-bg: #868e96; --none-fg: #fff;
+  --marca-bg: #d0ebff; --marca-fg: #0b4a8a;
+}
+:root[data-tema="oscuro"] {
+  color-scheme: dark;
+  --fondo: #11151b; --superficie: #1a2029; --texto: #e6e9ee; --suave: #9aa5b4;
+  --borde: #2d3744; --acento: #6ea8ff; --fila-hover: #212a36;
+  --crit-bg: #ff4d5e; --crit-fg: #1a0005;
+  --high-bg: #ff922b; --high-fg: #2b1200;
+  --med-bg: #ffe066; --med-fg: #2e2500;
+  --low-bg: #51cf66; --low-fg: #062b0f;
+  --none-bg: #adb5bd; --none-fg: #1c2024;
+  --marca-bg: #1c3d63; --marca-fg: #a5d1ff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--fondo); color: var(--texto);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+a { color: var(--acento); }
+.barra {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 12px 20px; background: var(--superficie); border-bottom: 1px solid var(--borde);
+}
+.barra h1 { margin: 0; font-size: 1.25rem; }
+button, input, select {
+  font: inherit; color: var(--texto); background: var(--superficie);
+  border: 1px solid var(--borde); border-radius: 6px; padding: 6px 12px;
+}
+button { cursor: pointer; }
+button:disabled { opacity: .45; cursor: default; }
+main { max-width: 1200px; margin: 0 auto; padding: 16px 20px 40px; }
+.estado-fila { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: var(--suave); margin-bottom: 12px; }
+.estado[data-fase="error"] { color: var(--crit-bg); font-weight: 600; }
+.filtros { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: flex-end; margin-bottom: 16px; }
+.campo { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; color: var(--suave); }
+.campo-buscar { flex: 1 1 260px; }
+.campo input, .campo select { width: 100%; }
+.severidades { display: flex; flex-wrap: wrap; gap: 4px 14px; border: 1px solid var(--borde); border-radius: 6px; padding: 4px 12px 8px; margin: 0; }
+.severidades legend { font-size: .85rem; color: var(--suave); padding: 0 4px; }
+.severidades label { display: inline-flex; align-items: center; gap: 5px; }
+.error { background: var(--crit-bg); color: var(--crit-fg); padding: 8px 12px; border-radius: 6px; }
+.tabla-wrap { background: var(--superficie); border: 1px solid var(--borde); border-radius: 8px; overflow-x: auto; }
+.tabla { width: 100%; border-collapse: collapse; }
+.tabla th, .tabla td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--borde); }
+.tabla th { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--suave); }
+.tabla tbody tr:hover { background: var(--fila-hover); }
+.tabla tbody tr:last-child td { border-bottom: 0; }
+.col-id { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.col-fecha { white-space: nowrap; color: var(--suave); }
+.vacio { text-align: center; color: var(--suave); padding: 28px; }
+.sev { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: .75rem; font-weight: 700; white-space: nowrap; }
+.sev-critical { background: var(--crit-bg); color: var(--crit-fg); }
+.sev-high { background: var(--high-bg); color: var(--high-fg); }
+.sev-medium { background: var(--med-bg); color: var(--med-fg); }
+.sev-low { background: var(--low-bg); color: var(--low-fg); }
+.sev-none, .sev-sin { background: var(--none-bg); color: var(--none-fg); }
+.sev-sin { font-weight: 500; }
+.cvss { font-size: .8rem; color: var(--suave); margin-left: 4px; }
+.marca { display: inline-block; margin-left: 6px; padding: 0 7px; border-radius: 4px; font-size: .7rem; font-weight: 700; background: var(--marca-bg); color: var(--marca-fg); }
+.paginacion { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 16px; }
+
+@media (max-width: 640px) {
+  main { padding: 12px; }
+  .barra { padding: 10px 12px; }
+  .tabla thead { display: none; }
+  .tabla, .tabla tbody, .tabla tr, .tabla td { display: block; width: 100%; }
+  .tabla tr { padding: 10px 12px; border-bottom: 1px solid var(--borde); }
+  .tabla td { border: 0; padding: 2px 0; white-space: normal; }
+  .col-fecha { display: inline-block; width: auto; margin-right: 12px; font-size: .8rem; }
+  .col-fecha::before { content: attr(data-label) ": "; }
+}
