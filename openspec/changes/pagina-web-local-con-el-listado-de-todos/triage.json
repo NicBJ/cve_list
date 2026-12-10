@@ -1,0 +1,5 @@
+{
+  "tamano": "M",
+  "motivo": "Fundación del proyecto: muchos archivos nuevos, contrato HTTP (/api/cves, /api/eventos) y decisiones de diseño (ingesta en streaming, esquema SQLite, sincronización por deltaLog); un solo change como pidió el usuario.",
+  "linea": "funcionalidad"
+}
